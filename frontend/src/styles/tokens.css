@@ -1,0 +1,129 @@
+/**
+ * Design Tokens - Mellia
+ *
+ * Notebook/hand-drawn aesthetic design system.
+ */
+
+:root {
+  /* ========================================
+     COLORS - BACKGROUNDS
+     Subtle contrast: warm cream background with off-white cards
+     ======================================== */
+  --color-background: #f2ebe0; /* Page background - warm cream */
+  --color-binder: #d9d0c3; /* Binder/app chrome */
+  --color-binder-light: #ebe5d9; /* Lighter chrome */
+  --color-surface: #faf8f3; /* Card backgrounds - warm off-white */
+  --color-surface-alt: #f5f2eb; /* Card headers, hover states */
+  --color-surface-pressed: #efebe4; /* Active/pressed states */
+
+  /* Page colors (for binder tabs) */
+  --color-page-home: #faf7f0;
+  --color-page-cards: #eef4f8;
+  --color-page-queue: #eff6ed;
+  --color-page-settings: #f3f2f0;
+
+  /* ========================================
+     COLORS - INK (Typography)
+     4-weight hierarchy with WCAG contrast
+     ======================================== */
+  --color-ink: #1a1510; /* 13.8:1 - Vocabulary words, headings, key values */
+  --color-ink-secondary: #4a4035; /* 5.8:1 - Definitions, body text, buttons */
+  --color-ink-tertiary: #5f5548; /* 4.5:1 - IPA, labels, metadata (AAA compliant) */
+  --color-ink-subtle: #9a8f83; /* 2.2:1 - Hints, dividers, disabled (decorative only) */
+  --color-ink-signature: #1e4a6d; /* Signature blue - brand element */
+
+  /* ========================================
+     COLORS - BORDERS
+     ======================================== */
+  --color-border: #e5ddd0; /* Section dividers */
+  --color-border-muted: #d4cdc0; /* Subtle borders */
+
+  /* ========================================
+     COLORS - ACCENT & STATUS
+     ======================================== */
+  --color-accent: #b85c38; /* Due count, alerts, selection */
+  --color-accent-hover: #a04d2d;
+  --color-accent-light: rgba(184, 92, 56, 0.12);
+
+  /* Status colors */
+  --color-success: #6b8f71;
+  --color-warning: #c9a227;
+  --color-error: #c25d4b;
+  --color-learning: #5b7ba5;
+
+  /* Rating button colors */
+  --color-rating-again: #a85a4a;
+  --color-rating-again-hover: #944d3f;
+  --color-rating-hard: #9a8060;
+  --color-rating-hard-hover: #877054;
+  --color-rating-good: #6a8a6a;
+  --color-rating-good-hover: #5c795c;
+
+  /* ========================================
+     TYPOGRAPHY
+     3 fonts, 3 purposes:
+     - Fraunces: The word being learned
+     - Nunito: Supporting content & data
+     - Caveat: Human touches & actions
+     ======================================== */
+  --font-word: 'Fraunces', serif;
+  --font-content: 'Nunito', sans-serif;
+  --font-handwritten: 'Caveat', cursive;
+
+  /* Legacy aliases (for gradual migration) */
+  --font-brand: var(--font-word);
+  --font-body: var(--font-content);
+
+  /* ========================================
+     STROKE WIDTHS (for sketchy elements)
+     ======================================== */
+  --stroke-width-normal: 1.5;
+  --stroke-width-active: 1.8;
+
+  /* ========================================
+     SHADOWS
+     ======================================== */
+  --shadow-sm: 0 1px 2px rgba(26, 21, 16, 0.04);
+  --shadow-md: 0 2px 8px rgba(26, 21, 16, 0.06);
+  --shadow-lg: 0 4px 16px rgba(26, 21, 16, 0.08);
+  --shadow-elevated: 0 8px 24px rgba(26, 21, 16, 0.12);
+
+  /* Sketchy card shadows - warm paper-on-paper effect */
+  --shadow-paper: drop-shadow(1px 2px 3px rgba(120, 100, 80, 0.12))
+    drop-shadow(0 3px 6px rgba(120, 100, 80, 0.06));
+  --shadow-paper-hover: drop-shadow(2px 3px 5px rgba(120, 100, 80, 0.16))
+    drop-shadow(0 5px 10px rgba(120, 100, 80, 0.08));
+  /* Legacy aliases */
+  --shadow-card: var(--shadow-paper);
+  --shadow-card-hover: var(--shadow-paper-hover);
+  --shadow-card-active: drop-shadow(2px 3px 4px rgba(120, 100, 80, 0.1))
+    drop-shadow(0 6px 20px rgba(120, 100, 80, 0.1));
+
+  /* ========================================
+     BORDER RADII
+     ======================================== */
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+  --radius-xl: 12px;
+
+  /* ========================================
+     PAPER TEXTURE
+     ======================================== */
+  --paper-texture-opacity: 0.35;
+
+  /* ========================================
+     FOCUS RING
+     ======================================== */
+  --focus-ring: 0 0 0 2px var(--color-background), 0 0 0 4px var(--color-accent);
+  --focus-ring-inset: inset 0 0 0 2px var(--color-accent);
+}
+
+/* ========================================
+   REDUCED MOTION
+   ======================================== */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --transition-duration: 0s;
+  }
+}

@@ -1,0 +1,13 @@
+# Railway Worker Configuration
+# This config is for worker services (NOT the main API)
+# Copy this file to railway.toml in the worker service settings
+
+[build]
+builder = "nixpacks"
+
+[deploy]
+# Start command will be overridden per-service in Railway UI
+# But having this section ensures it runs at deploy time, not build time
+startCommand = "echo 'Override this in Railway UI with worker start command'"
+restartPolicyType = "on_failure"
+restartPolicyMaxRetries = 10

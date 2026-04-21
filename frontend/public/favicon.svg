@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img">
+  <title>Mellia</title>
+  <!-- Warm cream background -->
+  <rect width="512" height="512" fill="#f2ebe0" rx="80"/>
+  <!-- Clean serif M inspired by Fraunces -->
+  <path fill="#1a1510" d="
+    M 105 400
+    L 105 155
+    L 100 145
+    L 85 145
+    L 85 125
+    L 145 125
+    L 256 320
+    L 367 125
+    L 427 125
+    L 427 145
+    L 412 145
+    L 407 155
+    L 407 400
+    L 412 410
+    L 427 410
+    L 427 430
+    L 330 430
+    L 330 410
+    L 345 410
+    L 350 400
+    L 350 195
+    L 265 355
+    L 247 355
+    L 162 195
+    L 162 400
+    L 167 410
+    L 182 410
+    L 182 430
+    L 85 430
+    L 85 410
+    L 100 410
+    Z
+  "/>
+</svg>

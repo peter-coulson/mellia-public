@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mellia - Anki Card Mockup</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;500;600&family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Nunito:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    /* ========================================
+       PAGE LAYOUT (for mockup preview only)
+       ======================================== */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Nunito', sans-serif;
+      background: #e8e0d4;
+      min-height: 100vh;
+      padding: 40px 20px;
+    }
+
+    .mockup-container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .mockup-header {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    .mockup-header h1 {
+      font-family: 'Fraunces', serif;
+      font-size: 2rem;
+      color: #1a1510;
+      margin-bottom: 8px;
+    }
+
+    .mockup-header p {
+      color: #5a4f43;
+    }
+
+    .cards-row {
+      display: flex;
+      gap: 40px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-bottom: 40px;
+    }
+
+    .card-wrapper {
+      text-align: center;
+    }
+
+    .card-label {
+      font-family: 'Caveat', cursive;
+      font-size: 1.4rem;
+      color: #5a4f43;
+      margin-bottom: 12px;
+    }
+
+    .toggle-night {
+      display: block;
+      margin: 20px auto;
+      padding: 12px 24px;
+      font-family: 'Caveat', cursive;
+      font-size: 1.2rem;
+      background: #faf8f3;
+      border: 2px solid #d4cdc0;
+      border-radius: 8px;
+      cursor: pointer;
+      color: #3d3229;
+    }
+
+    .toggle-night:hover {
+      background: #f5f2eb;
+    }
+
+    /* ========================================
+       ANKI CARD STYLES
+       These styles will be exported to Anki
+       ======================================== */
+    .card {
+      font-family: 'Nunito', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: #faf8f3;
+      color: #1a1510;
+      width: 380px;
+      border-radius: 4px;
+      overflow: hidden;
+      position: relative;
+      box-shadow:
+        1px 2px 3px rgba(120, 100, 80, 0.12),
+        0 3px 6px rgba(120, 100, 80, 0.06);
+    }
+
+    /* Sketchy border - SVG overlay */
+    .card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 10;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='380' height='100%25' preserveAspectRatio='none'%3E%3Crect x='2' y='2' width='376' height='calc(100%25 - 4px)' fill='none' stroke='%23d4cdc0' stroke-width='1.5' rx='3' style='stroke-dasharray: 4 2; stroke-linecap: round;'/%3E%3C/svg%3E");
+    }
+
+    /* ---- FRONT CARD ---- */
+    .card.front {
+      min-height: 480px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .front .image-container {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 24px 16px;
+    }
+
+    .front .image-container img {
+      max-width: 100%;
+      max-height: 320px;
+      border-radius: 6px;
+      box-shadow: 0 2px 8px rgba(26, 21, 16, 0.1);
+    }
+
+    .front-definition {
+      padding: 16px 24px 24px;
+      text-align: center;
+      border-top: 1px dashed #e5ddd0;
+    }
+
+    .front-definition .definition-text {
+      font-size: 1.1rem;
+      color: #3d3229;
+      line-height: 1.5;
+      font-style: italic;
+    }
+
+    /* ---- BACK CARD ---- */
+    .card.back {
+      padding: 0;
+    }
+
+    /* Header section with word */
+    .word-section {
+      background: #f5f2eb;
+      padding: 20px 24px 16px;
+      text-align: center;
+      border-bottom: 1px solid #e5ddd0;
+      position: relative;
+    }
+
+    /* Decorative corner flourish */
+    .word-section::before,
+    .word-section::after {
+      content: '';
+      position: absolute;
+      width: 24px;
+      height: 24px;
+      opacity: 0.4;
+    }
+
+    .word-section::before {
+      top: 8px;
+      left: 8px;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' fill='none' stroke='%237a6f63' stroke-width='1.5' stroke-linecap='round'%3E%3Cpath d='M4 20 Q4 4 20 4'/%3E%3Cpath d='M8 16 Q8 8 16 8'/%3E%3C/svg%3E");
+    }
+
+    .word-section::after {
+      top: 8px;
+      right: 8px;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' fill='none' stroke='%237a6f63' stroke-width='1.5' stroke-linecap='round'%3E%3Cpath d='M20 20 Q20 4 4 4'/%3E%3Cpath d='M16 16 Q16 8 8 8'/%3E%3C/svg%3E");
+    }
+
+    .word {
+      font-family: 'Fraunces', Georgia, serif;
+      font-size: 2.2rem;
+      font-weight: 700;
+      color: #1a1510;
+      margin-bottom: 4px;
+      line-height: 1.2;
+    }
+
+    .ipa {
+      font-size: 1rem;
+      color: #7a6f63;
+      margin-bottom: 8px;
+    }
+
+    .audio {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .audio-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 32px;
+      height: 32px;
+      background: #e8e2d8;
+      border-radius: 50%;
+      cursor: pointer;
+    }
+
+    .audio-icon:hover {
+      background: #ddd7cb;
+    }
+
+    .audio-icon svg {
+      width: 16px;
+      height: 16px;
+      fill: #5a4f43;
+    }
+
+    /* Type badge */
+    .type {
+      display: inline-block;
+      font-size: 0.7rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: #7a6f63;
+      background: rgba(122, 111, 99, 0.1);
+      padding: 4px 12px;
+      border-radius: 12px;
+      margin-top: 8px;
+    }
+
+    /* Translations - prominent */
+    .translations {
+      padding: 16px 24px;
+      text-align: center;
+      border-bottom: 1px dashed #e5ddd0;
+    }
+
+    .translations-text {
+      font-size: 1.4rem;
+      font-weight: 600;
+      color: #3d3229;
+    }
+
+    /* Definition section */
+    .definition {
+      padding: 16px 24px;
+      border-bottom: 1px dashed #e5ddd0;
+    }
+
+    .section-label {
+      font-family: 'Caveat', cursive;
+      font-size: 1rem;
+      color: #9a8f83;
+      margin-bottom: 4px;
+    }
+
+    .definition-text {
+      font-size: 1rem;
+      color: #3d3229;
+      line-height: 1.5;
+      font-style: italic;
+    }
+
+    /* Example section */
+    .example {
+      padding: 16px 24px;
+      background: rgba(122, 111, 99, 0.04);
+      position: relative;
+    }
+
+    .example::before {
+      content: '';
+      position: absolute;
+      left: 16px;
+      top: 12px;
+      bottom: 12px;
+      width: 3px;
+      background: #c4a77d;
+      border-radius: 2px;
+    }
+
+    .example-content {
+      padding-left: 12px;
+    }
+
+    .example-text {
+      font-size: 1.05rem;
+      color: #3d3229;
+      line-height: 1.5;
+      margin-bottom: 8px;
+    }
+
+    .example-translation {
+      font-size: 0.9rem;
+      color: #7a6f63;
+      line-height: 1.4;
+    }
+
+    .example .audio {
+      margin-top: 8px;
+    }
+
+    /* Image on back (smaller) */
+    .back .image-container {
+      padding: 16px 24px;
+      text-align: center;
+      border-bottom: 1px solid #e5ddd0;
+    }
+
+    .back .image-container img {
+      max-width: 100%;
+      max-height: 180px;
+      border-radius: 6px;
+      box-shadow: 0 2px 6px rgba(26, 21, 16, 0.08);
+    }
+
+    /* Metadata footer (Prompt & Style) */
+    .metadata {
+      padding: 12px 24px;
+      background: #f5f2eb;
+      border-top: 1px solid #e5ddd0;
+    }
+
+    .metadata-row {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      font-size: 0.8rem;
+      color: #9a8f83;
+    }
+
+    .metadata-item {
+      display: flex;
+      gap: 6px;
+    }
+
+    .metadata-label {
+      font-family: 'Caveat', cursive;
+      font-weight: 500;
+    }
+
+    .metadata-value {
+      color: #7a6f63;
+    }
+
+    /* ========================================
+       NIGHT MODE
+       ======================================== */
+    .nightMode .card,
+    body.night .card {
+      background: #1e1c1a;
+      color: #e8e0d4;
+      box-shadow:
+        1px 2px 4px rgba(0, 0, 0, 0.3),
+        0 4px 8px rgba(0, 0, 0, 0.2);
+    }
+
+    .nightMode .card::before,
+    body.night .card::before {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='380' height='100%25' preserveAspectRatio='none'%3E%3Crect x='2' y='2' width='376' height='calc(100%25 - 4px)' fill='none' stroke='%233d3832' stroke-width='1.5' rx='3' style='stroke-dasharray: 4 2; stroke-linecap: round;'/%3E%3C/svg%3E");
+    }
+
+    .nightMode .word-section,
+    body.night .word-section {
+      background: #252220;
+      border-bottom-color: #3d3832;
+    }
+
+    .nightMode .word-section::before,
+    body.night .word-section::before {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' fill='none' stroke='%235a524a' stroke-width='1.5' stroke-linecap='round'%3E%3Cpath d='M4 20 Q4 4 20 4'/%3E%3Cpath d='M8 16 Q8 8 16 8'/%3E%3C/svg%3E");
+    }
+
+    .nightMode .word-section::after,
+    body.night .word-section::after {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' fill='none' stroke='%235a524a' stroke-width='1.5' stroke-linecap='round'%3E%3Cpath d='M20 20 Q20 4 4 4'/%3E%3Cpath d='M16 16 Q16 8 8 8'/%3E%3C/svg%3E");
+    }
+
+    .nightMode .word,
+    body.night .word {
+      color: #f0e8dc;
+    }
+
+    .nightMode .ipa,
+    body.night .ipa {
+      color: #8a8078;
+    }
+
+    .nightMode .audio-icon,
+    body.night .audio-icon {
+      background: #3d3832;
+    }
+
+    .nightMode .audio-icon:hover,
+    body.night .audio-icon:hover {
+      background: #4a4540;
+    }
+
+    .nightMode .audio-icon svg,
+    body.night .audio-icon svg {
+      fill: #b0a898;
+    }
+
+    .nightMode .type,
+    body.night .type {
+      color: #a09080;
+      background: rgba(160, 144, 128, 0.15);
+    }
+
+    .nightMode .translations,
+    body.night .translations {
+      border-bottom-color: #3d3832;
+    }
+
+    .nightMode .translations-text,
+    body.night .translations-text {
+      color: #d4c8b8;
+    }
+
+    .nightMode .definition,
+    body.night .definition {
+      border-bottom-color: #3d3832;
+    }
+
+    .nightMode .section-label,
+    body.night .section-label {
+      color: #6a6258;
+    }
+
+    .nightMode .definition-text,
+    body.night .definition-text {
+      color: #c0b8a8;
+    }
+
+    .nightMode .example,
+    body.night .example {
+      background: rgba(60, 55, 50, 0.3);
+    }
+
+    .nightMode .example::before,
+    body.night .example::before {
+      background: #8a7a60;
+    }
+
+    .nightMode .example-text,
+    body.night .example-text {
+      color: #d0c8bc;
+    }
+
+    .nightMode .example-translation,
+    body.night .example-translation {
+      color: #8a8078;
+    }
+
+    .nightMode .back .image-container,
+    body.night .back .image-container {
+      border-bottom-color: #3d3832;
+    }
+
+    .nightMode .front-definition,
+    body.night .front-definition {
+      border-top-color: #3d3832;
+    }
+
+    .nightMode .front-definition .definition-text,
+    body.night .front-definition .definition-text {
+      color: #c0b8a8;
+    }
+
+    body.night {
+      background: #121110;
+    }
+  </style>
+</head>
+<body>
+  <div class="mockup-container">
+    <div class="mockup-header">
+      <h1>Mellia - Anki Export</h1>
+      <p>Card template mockup for iteration</p>
+    </div>
+
+    <button class="toggle-night" onclick="document.body.classList.toggle('night')">
+      Toggle Night Mode
+    </button>
+
+    <div class="cards-row">
+      <!-- FRONT CARD -->
+      <div class="card-wrapper">
+        <div class="card-label">Front (Question)</div>
+        <div class="card front">
+          <div class="image-container">
+            <img src="https://images.unsplash.com/photo-1560807707-8cc77767d783?w=400&h=400&fit=crop" alt="perro">
+          </div>
+          <div class="front-definition">
+            <div class="definition-text">Mamífero doméstico de la familia de los cánidos, de tamaño, forma y pelaje muy diversos.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- BACK CARD -->
+      <div class="card-wrapper">
+        <div class="card-label">Back (Answer)</div>
+        <div class="card back">
+          <div class="word-section">
+            <div class="word">perro</div>
+            <div class="ipa">/ˈpe.ro/</div>
+            <div class="audio">
+              <span class="audio-icon">
+                <svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg>
+              </span>
+            </div>
+            <div class="type">noun</div>
+          </div>
+
+          <div class="translations">
+            <span class="translations-text">dog</span>
+          </div>
+
+          <div class="definition">
+            <div class="section-label">Definition</div>
+            <div class="definition-text">Mamífero doméstico de la familia de los cánidos, de tamaño, forma y pelaje muy diversos.</div>
+          </div>
+
+          <div class="example">
+            <div class="example-content">
+              <div class="section-label">Example</div>
+              <div class="example-text">Mi perro siempre me espera en la puerta cuando llego a casa.</div>
+              <div class="audio">
+                <span class="audio-icon">
+                  <svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg>
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <div class="image-container">
+            <img src="https://images.unsplash.com/photo-1560807707-8cc77767d783?w=400&h=400&fit=crop" alt="perro">
+          </div>
+
+          <!-- Hidden fields (exported but not displayed): ExampleEnglish, Prompt, ImageStyle -->
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

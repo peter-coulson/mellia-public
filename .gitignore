@@ -1,0 +1,57 @@
+# Environment variables
+.env
+.env.local
+.env.*.local
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+.Python
+.mypy_cache/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Node
+node_modules/
+dist/
+.next/
+.vite/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+.DS_Store
+
+# Database
+*.db
+*.sqlite
+*.sqlite3
+
+# Source data (Wiktionary, Tatoeba - imported to SQL)
+sources/
+
+# Logs
+*.log
+
+# Build artifacts
+build/
+*.egg-info/
+
+# Other
+*.epub
+
+# Local-only Claude files
+.claude/*.local.md
+.claude/*.local*.md
+
+# QA archives and cache files (kept for debugging, not tracked)
+data/archive/
+data/qa_results.json
+data/qa_issues_all.jsonl
+data/blocklist_candidates.jsonl

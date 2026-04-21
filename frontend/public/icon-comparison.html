@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Icon Comparison - Mellia</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Nunito:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <!-- Phosphor Icons via CDN -->
+  <script src="https://unpkg.com/@phosphor-icons/web@2.1.1"></script>
+
+  <!-- Lucide Icons via CDN -->
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+
+  <style>
+    :root {
+      /* Colors - matching Mellia */
+      --color-page: #f2ebe0;
+      --color-surface: #faf8f3;
+      --color-surface-alt: #f5f0e8;
+      --color-ink: #1a1510;
+      --color-ink-medium: #3d352b;
+      --color-ink-muted: #7a6f63;
+      --color-ink-light: #9a8f83;
+      --color-ink-content: #5a4f43;
+      --color-accent: #b85c38;
+      --color-border: #e5ddd0;
+      --color-error: #c25d4b;
+
+      /* Typography */
+      --font-word: 'Fraunces', serif;
+      --font-content: 'Nunito', sans-serif;
+      --font-handwritten: 'Caveat', cursive;
+
+      /* Spacing */
+      --radius-sm: 4px;
+      --radius-md: 8px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: var(--font-content);
+      background: var(--color-page);
+      color: var(--color-ink);
+      padding: 40px;
+      min-height: 100vh;
+    }
+
+    h1 {
+      font-family: var(--font-word);
+      font-size: 2rem;
+      margin-bottom: 8px;
+      text-align: center;
+    }
+
+    .subtitle {
+      font-family: var(--font-handwritten);
+      font-size: 1.3rem;
+      color: var(--color-ink-muted);
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    .section {
+      margin-bottom: 60px;
+    }
+
+    .section-title {
+      font-family: var(--font-handwritten);
+      font-size: 1.5rem;
+      color: var(--color-ink-medium);
+      margin-bottom: 24px;
+      padding-bottom: 8px;
+      border-bottom: 2px dashed var(--color-border);
+    }
+
+    /* Card Grid */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 24px;
+    }
+
+    /* Sketchy Card */
+    .sketchy-card {
+      background: var(--color-surface);
+      border: 2px solid var(--color-ink);
+      border-radius: 3px;
+      padding: 16px;
+      position: relative;
+      /* Simulate hand-drawn with slight rotation and shadow */
+      box-shadow: 3px 3px 0 rgba(26, 21, 16, 0.1);
+    }
+
+    .sketchy-card::before {
+      content: '';
+      position: absolute;
+      inset: -2px;
+      border: 2px solid var(--color-ink);
+      border-radius: 5px;
+      opacity: 0.3;
+      transform: rotate(0.5deg);
+      pointer-events: none;
+    }
+
+    /* Flashcard simulation */
+    .flashcard {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .flashcard__image {
+      width: 100%;
+      aspect-ratio: 1;
+      background: linear-gradient(135deg, var(--color-surface-alt) 0%, var(--color-border) 100%);
+      border-radius: var(--radius-sm);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--color-ink-light);
+      font-family: var(--font-handwritten);
+      font-size: 1.2rem;
+    }
+
+    .flashcard__word-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .flashcard__word {
+      font-family: var(--font-word);
+      font-size: 1.5rem;
+      font-weight: 600;
+      flex: 1;
+    }
+
+    .flashcard__ipa {
+      font-family: var(--font-content);
+      font-size: 0.9rem;
+      color: var(--color-ink-muted);
+    }
+
+    .flashcard__definition {
+      font-family: var(--font-content);
+      font-size: 0.95rem;
+      color: var(--color-ink-content);
+      font-style: italic;
+    }
+
+    .flashcard__example {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding-top: 12px;
+      border-top: 1px dashed var(--color-border);
+    }
+
+    .flashcard__example-text {
+      font-family: var(--font-content);
+      font-size: 0.9rem;
+      color: var(--color-ink-content);
+      flex: 1;
+    }
+
+    /* Icon Button Styles */
+    .icon-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 36px;
+      border: none;
+      border-radius: 50%;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      flex-shrink: 0;
+    }
+
+    .icon-btn:hover {
+      transform: scale(1.1);
+    }
+
+    /* Variant: Transparent */
+    .icon-btn--transparent {
+      background: transparent;
+      color: var(--color-ink-muted);
+    }
+    .icon-btn--transparent:hover {
+      color: var(--color-ink);
+    }
+
+    /* Variant: Subtle border */
+    .icon-btn--bordered {
+      background: transparent;
+      color: var(--color-ink-muted);
+      border: 1.5px dashed var(--color-ink-light);
+    }
+    .icon-btn--bordered:hover {
+      color: var(--color-ink);
+      border-color: var(--color-ink-muted);
+    }
+
+    /* Variant: Filled */
+    .icon-btn--filled {
+      background: var(--color-accent);
+      color: white;
+    }
+    .icon-btn--filled:hover {
+      background: #a04d2d;
+    }
+
+    /* Variant: Surface */
+    .icon-btn--surface {
+      background: var(--color-surface-alt);
+      color: var(--color-ink-muted);
+      border: 1px solid var(--color-border);
+    }
+    .icon-btn--surface:hover {
+      color: var(--color-ink);
+      background: var(--color-border);
+    }
+
+    /* Icon comparison table */
+    .icon-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 16px;
+    }
+
+    .icon-table th,
+    .icon-table td {
+      padding: 16px;
+      text-align: center;
+      border-bottom: 1px solid var(--color-border);
+    }
+
+    .icon-table th {
+      font-family: var(--font-handwritten);
+      font-size: 1.1rem;
+      color: var(--color-ink-medium);
+      background: var(--color-surface-alt);
+    }
+
+    .icon-table td {
+      background: var(--color-surface);
+    }
+
+    .icon-label {
+      font-family: var(--font-content);
+      font-size: 0.75rem;
+      color: var(--color-ink-light);
+      margin-top: 4px;
+    }
+
+    .icon-cell {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+    }
+
+    /* Weight comparison */
+    .weight-row {
+      display: flex;
+      gap: 24px;
+      align-items: center;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+      padding: 16px;
+      background: var(--color-surface);
+      border-radius: var(--radius-md);
+    }
+
+    .weight-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .weight-label {
+      font-family: var(--font-content);
+      font-size: 0.7rem;
+      color: var(--color-ink-light);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    /* Notes */
+    .note {
+      font-family: var(--font-handwritten);
+      font-size: 1.1rem;
+      color: var(--color-ink-muted);
+      padding: 16px;
+      background: var(--color-surface);
+      border-left: 3px solid var(--color-accent);
+      margin-top: 16px;
+    }
+  </style>
+</head>
+<body>
+  <h1>Icon Comparison</h1>
+  <p class="subtitle">Testing Phosphor vs Lucide on Mellia's aesthetic</p>
+
+  <!-- SECTION: Speaker/Audio Icons -->
+  <div class="section">
+    <h2 class="section-title">🔊 Speaker / Audio Icons</h2>
+
+    <h3 style="font-family: var(--font-handwritten); margin: 24px 0 16px;">Phosphor Weights</h3>
+    <div class="weight-row">
+      <div class="weight-item">
+        <i class="ph-thin ph-speaker-high" style="font-size: 24px; color: var(--color-ink-muted);"></i>
+        <span class="weight-label">Thin</span>
+      </div>
+      <div class="weight-item">
+        <i class="ph-light ph-speaker-high" style="font-size: 24px; color: var(--color-ink-muted);"></i>
+        <span class="weight-label">Light</span>
+      </div>
+      <div class="weight-item">
+        <i class="ph ph-speaker-high" style="font-size: 24px; color: var(--color-ink-muted);"></i>
+        <span class="weight-label">Regular</span>
+      </div>
+      <div class="weight-item">
+        <i class="ph-bold ph-speaker-high" style="font-size: 24px; color: var(--color-ink-muted);"></i>
+        <span class="weight-label">Bold</span>
+      </div>
+      <div class="weight-item">
+        <i class="ph-fill ph-speaker-high" style="font-size: 24px; color: var(--color-ink-muted);"></i>
+        <span class="weight-label">Fill</span>
+      </div>
+      <div class="weight-item">
+        <i class="ph-duotone ph-speaker-high" style="font-size: 24px; color: var(--color-ink-muted);"></i>
+        <span class="weight-label">Duotone</span>
+      </div>
+    </div>
+
+    <h3 style="font-family: var(--font-handwritten); margin: 24px 0 16px;">Lucide</h3>
+    <div class="weight-row">
+      <div class="weight-item">
+        <i data-lucide="volume-2" style="width: 24px; height: 24px; color: var(--color-ink-muted);"></i>
+        <span class="weight-label">Volume 2</span>
+      </div>
+      <div class="weight-item">
+        <i data-lucide="volume-1" style="width: 24px; height: 24px; color: var(--color-ink-muted);"></i>
+        <span class="weight-label">Volume 1</span>
+      </div>
+      <div class="weight-item">
+        <i data-lucide="volume" style="width: 24px; height: 24px; color: var(--color-ink-muted);"></i>
+        <span class="weight-label">Volume</span>
+      </div>
+    </div>
+
+    <p class="note">💡 Recommendation: Phosphor "Light" weight feels most organic for the notebook aesthetic</p>
+  </div>
+
+  <!-- SECTION: On Cards -->
+  <div class="section">
+    <h2 class="section-title">📇 On Flashcards</h2>
+
+    <div class="card-grid">
+      <!-- Card 1: Phosphor Light -->
+      <div class="sketchy-card">
+        <div class="flashcard">
+          <div class="flashcard__image">[image placeholder]</div>
+          <div class="flashcard__word-row">
+            <span class="flashcard__word">mariposa</span>
+            <button class="icon-btn icon-btn--transparent" title="Phosphor Light">
+              <i class="ph-light ph-speaker-high" style="font-size: 20px;"></i>
+            </button>
+          </div>
+          <span class="flashcard__ipa">/ma.ɾi.ˈpo.sa/</span>
+          <p class="flashcard__definition">butterfly</p>
+          <div class="flashcard__example">
+            <span class="flashcard__example-text">"La mariposa vuela sobre las flores."</span>
+            <button class="icon-btn icon-btn--transparent" title="Phosphor Light">
+              <i class="ph-light ph-speaker-high" style="font-size: 18px;"></i>
+            </button>
+          </div>
+        </div>
+        <p class="icon-label" style="margin-top: 12px; text-align: center;">Phosphor Light - Transparent</p>
+      </div>
+
+      <!-- Card 2: Phosphor Light Bordered -->
+      <div class="sketchy-card">
+        <div class="flashcard">
+          <div class="flashcard__image">[image placeholder]</div>
+          <div class="flashcard__word-row">
+            <span class="flashcard__word">mariposa</span>
+            <button class="icon-btn icon-btn--bordered" title="Phosphor Light Bordered">
+              <i class="ph-light ph-speaker-high" style="font-size: 20px;"></i>
+            </button>
+          </div>
+          <span class="flashcard__ipa">/ma.ɾi.ˈpo.sa/</span>
+          <p class="flashcard__definition">butterfly</p>
+          <div class="flashcard__example">
+            <span class="flashcard__example-text">"La mariposa vuela sobre las flores."</span>
+            <button class="icon-btn icon-btn--bordered" title="Phosphor Light Bordered">
+              <i class="ph-light ph-speaker-high" style="font-size: 18px;"></i>
+            </button>
+          </div>
+        </div>
+        <p class="icon-label" style="margin-top: 12px; text-align: center;">Phosphor Light - Dashed Border</p>
+      </div>
+
+      <!-- Card 3: Phosphor Regular -->
+      <div class="sketchy-card">
+        <div class="flashcard">
+          <div class="flashcard__image">[image placeholder]</div>
+          <div class="flashcard__word-row">
+            <span class="flashcard__word">mariposa</span>
+            <button class="icon-btn icon-btn--transparent" title="Phosphor Regular">
+              <i class="ph ph-speaker-high" style="font-size: 20px;"></i>
+            </button>
+          </div>
+          <span class="flashcard__ipa">/ma.ɾi.ˈpo.sa/</span>
+          <p class="flashcard__definition">butterfly</p>
+          <div class="flashcard__example">
+            <span class="flashcard__example-text">"La mariposa vuela sobre las flores."</span>
+            <button class="icon-btn icon-btn--transparent" title="Phosphor Regular">
+              <i class="ph ph-speaker-high" style="font-size: 18px;"></i>
+            </button>
+          </div>
+        </div>
+        <p class="icon-label" style="margin-top: 12px; text-align: center;">Phosphor Regular - Transparent</p>
+      </div>
+
+      <!-- Card 4: Lucide -->
+      <div class="sketchy-card">
+        <div class="flashcard">
+          <div class="flashcard__image">[image placeholder]</div>
+          <div class="flashcard__word-row">
+            <span class="flashcard__word">mariposa</span>
+            <button class="icon-btn icon-btn--transparent" title="Lucide">
+              <i data-lucide="volume-2" style="width: 20px; height: 20px;"></i>
+            </button>
+          </div>
+          <span class="flashcard__ipa">/ma.ɾi.ˈpo.sa/</span>
+          <p class="flashcard__definition">butterfly</p>
+          <div class="flashcard__example">
+            <span class="flashcard__example-text">"La mariposa vuela sobre las flores."</span>
+            <button class="icon-btn icon-btn--transparent" title="Lucide">
+              <i data-lucide="volume-2" style="width: 18px; height: 18px;"></i>
+            </button>
+          </div>
+        </div>
+        <p class="icon-label" style="margin-top: 12px; text-align: center;">Lucide - Transparent</p>
+      </div>
+
+      <!-- Card 5: Phosphor Filled -->
+      <div class="sketchy-card">
+        <div class="flashcard">
+          <div class="flashcard__image">[image placeholder]</div>
+          <div class="flashcard__word-row">
+            <span class="flashcard__word">mariposa</span>
+            <button class="icon-btn icon-btn--filled" title="Phosphor Filled Button">
+              <i class="ph-fill ph-speaker-high" style="font-size: 18px;"></i>
+            </button>
+          </div>
+          <span class="flashcard__ipa">/ma.ɾi.ˈpo.sa/</span>
+          <p class="flashcard__definition">butterfly</p>
+          <div class="flashcard__example">
+            <span class="flashcard__example-text">"La mariposa vuela sobre las flores."</span>
+            <button class="icon-btn icon-btn--filled" title="Phosphor Filled Button" style="width: 28px; height: 28px;">
+              <i class="ph-fill ph-speaker-high" style="font-size: 14px;"></i>
+            </button>
+          </div>
+        </div>
+        <p class="icon-label" style="margin-top: 12px; text-align: center;">Phosphor Fill - Accent Button</p>
+      </div>
+
+      <!-- Card 6: Surface button -->
+      <div class="sketchy-card">
+        <div class="flashcard">
+          <div class="flashcard__image">[image placeholder]</div>
+          <div class="flashcard__word-row">
+            <span class="flashcard__word">mariposa</span>
+            <button class="icon-btn icon-btn--surface" title="Surface Button">
+              <i class="ph-light ph-speaker-high" style="font-size: 20px;"></i>
+            </button>
+          </div>
+          <span class="flashcard__ipa">/ma.ɾi.ˈpo.sa/</span>
+          <p class="flashcard__definition">butterfly</p>
+          <div class="flashcard__example">
+            <span class="flashcard__example-text">"La mariposa vuela sobre las flores."</span>
+            <button class="icon-btn icon-btn--surface" title="Surface Button" style="width: 28px; height: 28px;">
+              <i class="ph-light ph-speaker-high" style="font-size: 16px;"></i>
+            </button>
+          </div>
+        </div>
+        <p class="icon-label" style="margin-top: 12px; text-align: center;">Phosphor Light - Surface Button</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION: Feature Icons -->
+  <div class="section">
+    <h2 class="section-title">✨ Feature Icons (Landing Page)</h2>
+    <p class="note" style="margin-bottom: 24px;">Currently using emojis. Here's how Phosphor icons would look:</p>
+
+    <table class="icon-table">
+      <thead>
+        <tr>
+          <th>Feature</th>
+          <th>Current (Emoji)</th>
+          <th>Phosphor Light</th>
+          <th>Phosphor Regular</th>
+          <th>Phosphor Duotone</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Memorable Images</td>
+          <td><div class="icon-cell"><span style="font-size: 24px;">🎨</span></div></td>
+          <td><div class="icon-cell"><i class="ph-light ph-palette" style="font-size: 28px; color: var(--color-ink-muted);"></i></div></td>
+          <td><div class="icon-cell"><i class="ph ph-palette" style="font-size: 28px; color: var(--color-ink-muted);"></i></div></td>
+          <td><div class="icon-cell"><i class="ph-duotone ph-palette" style="font-size: 28px; color: var(--color-accent);"></i></div></td>
+        </tr>
+        <tr>
+          <td>Native Pronunciation</td>
+          <td><div class="icon-cell"><span style="font-size: 24px;">🔊</span></div></td>
+          <td><div class="icon-cell"><i class="ph-light ph-speaker-high" style="font-size: 28px; color: var(--color-ink-muted);"></i></div></td>
+          <td><div class="icon-cell"><i class="ph ph-speaker-high" style="font-size: 28px; color: var(--color-ink-muted);"></i></div></td>
+          <td><div class="icon-cell"><i class="ph-duotone ph-speaker-high" style="font-size: 28px; color: var(--color-accent);"></i></div></td>
+        </tr>
+        <tr>
+          <td>IPA Transcription</td>
+          <td><div class="icon-cell"><span style="font-size: 24px;">📝</span></div></td>
+          <td><div class="icon-cell"><i class="ph-light ph-text-aa" style="font-size: 28px; color: var(--color-ink-muted);"></i></div></td>
+          <td><div class="icon-cell"><i class="ph ph-text-aa" style="font-size: 28px; color: var(--color-ink-muted);"></i></div></td>
+          <td><div class="icon-cell"><i class="ph-duotone ph-text-aa" style="font-size: 28px; color: var(--color-accent);"></i></div></td>
+        </tr>
+        <tr>
+          <td>Example Sentences</td>
+          <td><div class="icon-cell"><span style="font-size: 24px;">💬</span></div></td>
+          <td><div class="icon-cell"><i class="ph-light ph-chat-text" style="font-size: 28px; color: var(--color-ink-muted);"></i></div></td>
+          <td><div class="icon-cell"><i class="ph ph-chat-text" style="font-size: 28px; color: var(--color-ink-muted);"></i></div></td>
+          <td><div class="icon-cell"><i class="ph-duotone ph-chat-text" style="font-size: 28px; color: var(--color-accent);"></i></div></td>
+        </tr>
+        <tr>
+          <td>Spaced Repetition</td>
+          <td><div class="icon-cell"><span style="font-size: 24px;">📅</span></div></td>
+          <td><div class="icon-cell"><i class="ph-light ph-calendar-check" style="font-size: 28px; color: var(--color-ink-muted);"></i></div></td>
+          <td><div class="icon-cell"><i class="ph ph-calendar-check" style="font-size: 28px; color: var(--color-ink-muted);"></i></div></td>
+          <td><div class="icon-cell"><i class="ph-duotone ph-calendar-check" style="font-size: 28px; color: var(--color-accent);"></i></div></td>
+        </tr>
+        <tr>
+          <td>Anki Export</td>
+          <td><div class="icon-cell"><span style="font-size: 24px;">📤</span></div></td>
+          <td><div class="icon-cell"><i class="ph-light ph-export" style="font-size: 28px; color: var(--color-ink-muted);"></i></div></td>
+          <td><div class="icon-cell"><i class="ph ph-export" style="font-size: 28px; color: var(--color-ink-muted);"></i></div></td>
+          <td><div class="icon-cell"><i class="ph-duotone ph-export" style="font-size: 28px; color: var(--color-accent);"></i></div></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- SECTION: Other Common Icons -->
+  <div class="section">
+    <h2 class="section-title">🔧 Other Common Icons</h2>
+
+    <div class="weight-row">
+      <div class="weight-item">
+        <i class="ph-light ph-x" style="font-size: 24px; color: var(--color-ink-muted);"></i>
+        <span class="weight-label">Close</span>
+      </div>
+      <div class="weight-item">
+        <i class="ph-light ph-arrow-left" style="font-size: 24px; color: var(--color-ink-muted);"></i>
+        <span class="weight-label">Back</span>
+      </div>
+      <div class="weight-item">
+        <i class="ph-light ph-gear" style="font-size: 24px; color: var(--color-ink-muted);"></i>
+        <span class="weight-label">Settings</span>
+      </div>
+      <div class="weight-item">
+        <i class="ph-light ph-house" style="font-size: 24px; color: var(--color-ink-muted);"></i>
+        <span class="weight-label">Home</span>
+      </div>
+      <div class="weight-item">
+        <i class="ph-light ph-cards" style="font-size: 24px; color: var(--color-ink-muted);"></i>
+        <span class="weight-label">Cards</span>
+      </div>
+      <div class="weight-item">
+        <i class="ph-light ph-list" style="font-size: 24px; color: var(--color-ink-muted);"></i>
+        <span class="weight-label">Queue</span>
+      </div>
+      <div class="weight-item">
+        <i class="ph-light ph-check" style="font-size: 24px; color: var(--color-ink-muted);"></i>
+        <span class="weight-label">Check</span>
+      </div>
+      <div class="weight-item">
+        <i class="ph-light ph-trash" style="font-size: 24px; color: var(--color-ink-muted);"></i>
+        <span class="weight-label">Delete</span>
+      </div>
+      <div class="weight-item">
+        <i class="ph-light ph-pencil" style="font-size: 24px; color: var(--color-ink-muted);"></i>
+        <span class="weight-label">Edit</span>
+      </div>
+      <div class="weight-item">
+        <i class="ph-light ph-plus" style="font-size: 24px; color: var(--color-ink-muted);"></i>
+        <span class="weight-label">Add</span>
+      </div>
+      <div class="weight-item">
+        <i class="ph-light ph-magnifying-glass" style="font-size: 24px; color: var(--color-ink-muted);"></i>
+        <span class="weight-label">Search</span>
+      </div>
+      <div class="weight-item">
+        <i class="ph-light ph-download" style="font-size: 24px; color: var(--color-ink-muted);"></i>
+        <span class="weight-label">Download</span>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Initialize Lucide icons
+    lucide.createIcons();
+  </script>
+</body>
+</html>

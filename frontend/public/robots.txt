@@ -1,0 +1,6 @@
+# Mellia robots.txt
+User-agent: *
+Allow: /
+
+# Sitemap
+Sitemap: https://mellia.app/sitemap.xml

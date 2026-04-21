@@ -1,0 +1,176 @@
+/**
+ * Typography System - Mellia
+ *
+ * 3 fonts, 3 purposes:
+ *
+ * 1. FRAUNCES (serif) - "The word being learned"
+ *    Use for: Spanish vocabulary words, page titles naming content
+ *
+ * 2. NUNITO (sans-serif) - "Supporting content & data"
+ *    Use for: Definitions, IPA, examples, dropdown values, body text,
+ *             form labels (uppercase), demo/app navigation
+ *
+ * 3. CAVEAT (handwriting) - "Human touches & actions"
+ *    Use for: Binder tabs, action buttons on cards, hints, signatures
+ *
+ * Rule of thumb:
+ * - Is it THE WORD you're studying? -> Fraunces
+ * - Is it an ACTION BUTTON on a card? -> Caveat
+ * - Is it a form label or app chrome? -> Nunito
+ * - Everything else -> Nunito
+ */
+
+/* ===== FRAUNCES - The word being learned ===== */
+
+.type-word {
+  font-family: var(--font-word);
+  font-weight: 700;
+  color: var(--color-ink);
+}
+.type-word--lg {
+  font-size: 2rem;
+}
+.type-word--md {
+  font-size: 1.5rem;
+}
+.type-word--sm {
+  font-size: 1.15rem;
+}
+
+/* Page/section titles */
+.type-title {
+  font-family: var(--font-word);
+  font-weight: 600;
+  color: var(--color-ink);
+}
+.type-title--lg {
+  font-size: 1.5rem;
+}
+.type-title--md {
+  font-size: 1.25rem;
+}
+.type-title--sm {
+  font-size: 1.1rem;
+}
+
+/* ===== NUNITO - Supporting content ===== */
+
+/* Definitions and content */
+.type-definition {
+  font-family: var(--font-content);
+  font-style: italic;
+  color: var(--color-ink-secondary);
+  line-height: 1.5;
+}
+.type-definition--lg {
+  font-size: 1.15rem;
+}
+.type-definition--md {
+  font-size: 1rem;
+}
+.type-definition--sm {
+  font-size: 0.95rem;
+}
+
+/* IPA pronunciation */
+.type-ipa {
+  font-family: var(--font-content);
+  font-size: 1.1rem;
+  color: var(--color-ink-tertiary);
+}
+
+/* Example sentences */
+.type-example {
+  font-family: var(--font-content);
+  font-size: 1rem;
+  font-weight: 500;
+  color: var(--color-ink-secondary);
+  line-height: 1.45;
+}
+
+/* Body/description text */
+.type-body {
+  font-family: var(--font-content);
+  font-size: 1rem;
+  color: var(--color-ink-tertiary);
+  line-height: 1.5;
+}
+.type-body--sm {
+  font-size: 0.95rem;
+}
+
+/* Data values (dropdown selections, etc) */
+.type-data {
+  font-family: var(--font-content);
+  font-size: 1rem;
+  color: var(--color-ink);
+}
+
+/* Form labels (uppercase) */
+.type-label {
+  font-family: var(--font-content);
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--color-ink-tertiary);
+}
+
+/* ===== CAVEAT - Human touches ===== */
+
+/* Action buttons */
+.type-button {
+  font-family: var(--font-handwritten);
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--color-ink-secondary);
+}
+.type-button--sm {
+  font-size: 1.1rem;
+}
+.type-button--lg {
+  font-size: 1.4rem;
+}
+
+/* Navigation tabs */
+.type-tab {
+  font-family: var(--font-handwritten);
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--color-ink-secondary);
+}
+.type-tab--active {
+  color: var(--color-ink);
+  font-weight: 700;
+}
+
+/* Hints and annotations */
+.type-hint {
+  font-family: var(--font-handwritten);
+  font-size: 1.1rem;
+  color: var(--color-ink-subtle);
+}
+
+/* Progress indicators */
+.type-progress {
+  font-family: var(--font-handwritten);
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: var(--color-ink-secondary);
+}
+
+/* Signature */
+.type-signature {
+  font-family: var(--font-handwritten);
+  font-size: 1.2rem;
+  font-weight: 500;
+  color: var(--color-ink-signature);
+  opacity: 0.7;
+}
+
+/* Count badges */
+.type-count {
+  font-family: var(--font-content);
+  font-size: 0.85rem;
+  color: var(--color-ink-tertiary);
+}

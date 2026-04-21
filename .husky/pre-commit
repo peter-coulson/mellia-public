@@ -1,0 +1,7 @@
+#!/usr/bin/env sh
+
+# Check if there are any staged files in the frontend directory
+if git diff --cached --name-only | grep -q "^frontend/"; then
+  echo "Running frontend checks..."
+  cd frontend && npx lint-staged
+fi
